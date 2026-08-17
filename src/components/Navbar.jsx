@@ -1,8 +1,8 @@
 /** @format */
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sun, Moon, Menu, X, Download } from 'lucide-react';
-import { logo } from '../assets';
+import { logoAlex2 } from '../assets';
 
 const Navbar = () => {
 	const [isDark, setIsDark] = useState(false);
@@ -58,23 +58,24 @@ const Navbar = () => {
 			}`}>
 			<div className="container mx-auto px-6 md:px-12 flex justify-between items-center">
 				{/* Brand/Logo */}
-				<motion.div
+				<motion.a
+					href="#profile"
+					aria-label="Back to Alex Chandra Hanif profile"
 					initial={{ opacity: 0, x: -20 }}
 					animate={{ opacity: 1, x: 0 }}
-					className="flex items-center gap-2 cursor-pointer group"
-					onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+					className="flex items-center gap-3 group">
 					<div className="relative">
 						<img
-							src={logo}
-							alt="logo"
-							className="h-10 w-10 relative z-10"
+							src={logoAlex2}
+							alt="Alex Chandra Hanif logo"
+							className="h-11 w-11 object-contain relative z-10 transition-transform duration-300 group-hover:scale-105"
 						/>
 						<div className="absolute inset-0 bg-primary/20 blur-lg rounded-full group-hover:bg-primary/40 transition-all"></div>
 					</div>
-					<span className="text-xl font-bold tracking-tight text-light-text dark:text-dark-text font-inter">
-						Alex<span className="text-primary">Chandra</span>
+					<span className="hidden xs:inline text-xl font-bold tracking-tight text-light-text dark:text-dark-text font-inter">
+						Alex <span className="text-primary">Chandra Hanif</span>
 					</span>
-				</motion.div>
+				</motion.a>
 
 				{/* Desktop Menu */}
 				<div className="hidden md:flex items-center gap-8">
@@ -97,6 +98,7 @@ const Navbar = () => {
 						{/* Theme Toggle */}
 						<button
 							onClick={toggleDarkMode}
+							aria-label={isDark ? 'Use light theme' : 'Use dark theme'}
 							className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 hover:scale-110 active:scale-95 transition-all">
 							{isDark ? <Sun size={20} /> : <Moon size={20} />}
 						</button>
@@ -115,11 +117,16 @@ const Navbar = () => {
 				<div className="md:hidden flex items-center gap-4">
 					<button
 						onClick={toggleDarkMode}
+						aria-label={isDark ? 'Use light theme' : 'Use dark theme'}
 						className="p-2 text-slate-600 dark:text-yellow-400">
 						{isDark ? <Sun size={24} /> : <Moon size={24} />}
 					</button>
 					<button
 						onClick={() => setIsOpen(!isOpen)}
+						aria-label={
+							isOpen ? 'Close navigation menu' : 'Open navigation menu'
+						}
+						aria-expanded={isOpen}
 						className="p-2 text-dark-bg dark:text-white">
 						{isOpen ? <X size={28} /> : <Menu size={28} />}
 					</button>

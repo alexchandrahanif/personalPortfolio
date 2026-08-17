@@ -1,9 +1,8 @@
 /** @format */
 
-import React from 'react';
 import { motion } from 'framer-motion';
-import { MapPin, Globe, Github, Linkedin, Twitter } from 'lucide-react';
-import { alex2 } from '../assets'; // Pastikan path asset benar
+import { MapPin, Globe, Github, Linkedin } from 'lucide-react';
+import { alex2 } from '../assets';
 
 const Profile = () => {
 	const handleGithub = () => {
@@ -48,14 +47,14 @@ const Profile = () => {
 							<motion.h1
 								variants={itemVariants}
 								className="text-4xl md:text-6xl font-bold font-poppins text-light-text dark:text-dark-text leading-tight">
-								Hi, I'm <span className="text-primary">Alex</span>{' '}
+								Hi, I&apos;m <span className="text-primary">Alex</span>{' '}
 								<span className="inline-block animate-bounce">👋</span>
 							</motion.h1>
 
 							<motion.p
 								variants={itemVariants}
 								className="text-base md:text-lg text-secondary dark:text-slate-400 max-w-2xl leading-relaxed font-inter">
-								I'm a{' '}
+								I&apos;m a{' '}
 								<span className="text-light-text dark:text-white font-semibold underline decoration-primary/50 underline-offset-4">
 									Fullstack JavaScript Developer
 								</span>{' '}
@@ -96,6 +95,7 @@ const Profile = () => {
 							className="flex items-center gap-5">
 							<button
 								onClick={handleGithub}
+								aria-label="Open Alex Chandra Hanif's GitHub profile"
 								className="p-3 bg-white dark:bg-slate-800 rounded-xl shadow-md border border-slate-100 dark:border-slate-700 text-slate-700 dark:text-white hover:text-primary dark:hover:text-primary hover:-translate-y-1 transition-all">
 								<Github size={24} />
 							</button>
@@ -103,18 +103,13 @@ const Profile = () => {
 								href="https://www.linkedin.com/in/alex-chandra-hanif-aa9955236/"
 								target="_blank"
 								rel="noreferrer"
+								aria-label="Open Alex Chandra Hanif's LinkedIn profile"
 								className="p-3 bg-white dark:bg-slate-800 rounded-xl shadow-md border border-slate-100 dark:border-slate-700 text-slate-700 dark:text-white hover:text-primary dark:hover:text-primary hover:-translate-y-1 transition-all">
 								<Linkedin size={24} />
-							</a>
-							<a
-								href="#"
-								className="p-3 bg-white dark:bg-slate-800 rounded-xl shadow-md border border-slate-100 dark:border-slate-700 text-slate-700 dark:text-white hover:text-primary dark:hover:text-primary hover:-translate-y-1 transition-all">
-								<Twitter size={24} />
 							</a>
 						</motion.div>
 					</motion.div>
 
-					{/* Sisi Kanan: Foto Profile */}
 					{/* Sisi Kanan: Foto Profile */}
 					<motion.div
 						initial={{ opacity: 0, scale: 0.8 }}

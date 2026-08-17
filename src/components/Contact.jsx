@@ -1,6 +1,6 @@
 /** @format */
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
 	Mail,
@@ -56,7 +56,7 @@ const Contact = () => {
 				<div className="flex flex-col items-center text-center mb-12">
 					<Kapsul isi="Get In Touch" />
 					<h2 className="text-3xl md:text-4xl font-bold mt-4 text-light-text dark:text-dark-text">
-						Let's Build Something <span className="text-primary">Great</span>
+						Let&apos;s Build Something <span className="text-primary">Great</span>
 					</h2>
 					<p className="text-secondary dark:text-slate-400 mt-4 max-w-lg leading-relaxed">
 						I’m currently looking for new opportunities. Whether you have a

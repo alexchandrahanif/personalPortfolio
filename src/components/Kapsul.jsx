@@ -1,5 +1,3 @@
-import React from "react";
-
 const Kapsul = ({ isi }) => {
   return (
     <div className=" bg-bgLigth flex justify-center items-center rounded-lg mb-4 poppins dark:bg-bgDark">

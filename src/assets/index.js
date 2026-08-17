@@ -38,12 +38,14 @@ import logincmn from './logincmn.png';
 import logincfi from './logincfi.png';
 import berandacprint from './berandacprint.png';
 import logo from './logo.png';
+import logoAlex2 from './logo-alex-2.png';
 import alex from './alex.jpg';
 import alex2 from './alex2.jpg';
 
 export {
 	alex,
 	logo,
+	logoAlex2,
 	logincfi,
 	logincmn,
 	berandacfi,

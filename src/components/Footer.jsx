@@ -1,6 +1,5 @@
 /** @format */
 
-import React from 'react';
 import { Copyright } from 'lucide-react';
 
 const Footer = () => {
@@ -37,17 +36,6 @@ const Footer = () => {
 				</div>
 			</div>
 
-			{/* Style untuk animasi bar kecil di bawah */}
-			<style jsx>{`
-				@keyframes move {
-					0% {
-						transform: translateX(-100%);
-					}
-					100% {
-						transform: translateX(200%);
-					}
-				}
-			`}</style>
 		</footer>
 	);
 };
