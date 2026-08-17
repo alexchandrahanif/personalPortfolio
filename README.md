@@ -1,8 +1,19 @@
-# React + Vite
+# Alex Chandra Hanif Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio built with React, Vite, Tailwind CSS, Framer Motion, and React Router.
 
-Currently, two official plugins are available:
+## Development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+npm run dev
+```
+
+## Production
+
+```bash
+npm run lint
+npm run build
+```
+
+The application uses browser-based routing. SPA fallback files are included for Vercel and Netlify. For another web server, configure every unknown route to serve `index.html` so direct links such as `/services` and `/projects/printhink-ecosystem` do not return 404.

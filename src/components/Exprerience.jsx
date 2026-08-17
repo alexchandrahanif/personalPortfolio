@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { Briefcase, Calendar, MapPin } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 const experiences = [
 	{
@@ -45,7 +46,39 @@ const experiences = [
 	},
 ];
 
+const experienceTranslations = [
+	{
+		period: 'Des 2024 – Sekarang', type: 'Penuh waktu',
+		description: [
+			'Merancang dan mengoptimalkan skema database berperforma tinggi untuk mengelola data penting seperti keuangan, logistik, dan manajemen pesanan.',
+			'Mengembangkan API yang andal menggunakan Express.js untuk mendukung ekosistem CISSE Super App.',
+			'Mengembangkan solusi end-to-end dengan menghubungkan logika backend dan implementasi frontend berbasis Angular.',
+			'Memimpin integrasi strategis dengan sistem PT KAI untuk mengotomatisasi dan mengoptimalkan logistik transportasi batu bara.',
+		],
+	},
+	{
+		period: 'Jun 2024 – Des 2024', type: 'Penuh waktu',
+		description: [
+			'Merancang arsitektur database scalable menggunakan Fastify untuk mendukung layanan kesehatan digital dan pemrosesan pesanan.',
+			'Menjadi Lead Developer project getDoctor dan menangani integrasi API end-to-end dengan Prodia.',
+			'Mengembangkan solusi lintas platform menggunakan React dan React Native untuk web dan mobile.',
+			'Menjaga pertukaran data yang aman dan efisien antara sistem internal dan penyedia layanan kesehatan pihak ketiga.',
+		],
+	},
+	{
+		period: 'Jan 2023 – Jun 2024', type: 'Penuh waktu',
+		description: [
+			'Mengembangkan dan memelihara lebih dari 500 API untuk mendukung berbagai proses bisnis dari penjualan hingga estimasi.',
+			'Mengoptimalkan alur keuangan melalui integrasi sistem internal dengan platform akuntansi Mekari Jurnal.',
+			'Merancang arsitektur backend yang meningkatkan pemrosesan data internal dan sinkronisasi antar-sistem.',
+			'Menerapkan praktik terbaik dokumentasi dan versioning API untuk menjaga maintainability sistem.',
+		],
+	},
+];
+
 const Experience = () => {
+	const { isEnglish } = useLanguage();
+	const localizedExperiences = experiences.map((experience, index) => isEnglish ? experience : { ...experience, ...experienceTranslations[index] });
 	return (
 		<section
 			id="experience"
@@ -54,10 +87,10 @@ const Experience = () => {
 				{/* Header */}
 				<div className="flex flex-col items-center mb-16">
 					<div className="px-4 py-1.5 bg-primary/10 border border-primary/20 rounded-full text-primary font-bold text-sm mb-4">
-						Experience
+						{isEnglish ? 'Experience' : 'Pengalaman'}
 					</div>
 					<h2 className="text-3xl md:text-4xl font-bold text-light-text dark:text-dark-text text-center">
-						Professional <span className="text-primary">Journey</span>
+						{isEnglish ? 'Professional ' : 'Perjalanan '}<span className="text-primary">{isEnglish ? 'Journey' : 'Profesional'}</span>
 					</h2>
 				</div>
 
@@ -67,7 +100,7 @@ const Experience = () => {
 					<div className="absolute left-0 md:left-1/2 transform md:-translate-x-1/2 h-full w-[2px] bg-slate-200 dark:bg-slate-800 hidden sm:block"></div>
 
 					<div className="flex flex-col gap-12">
-						{experiences.map((exp, index) => (
+						{localizedExperiences.map((exp, index) => (
 							<motion.div
 								key={index}
 								initial={{ opacity: 0, y: 20 }}

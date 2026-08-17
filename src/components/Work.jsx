@@ -1,154 +1,92 @@
 /** @format */
 
-import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink, Code2, Database, Terminal, Globe } from 'lucide-react';
+import { ArrowRight, BriefcaseBusiness, Code2, Database, Globe, Terminal } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import projects from '../data/projects';
+import { useLanguage } from '../context/LanguageContext';
 
-const projects = [
-	{
-		title: 'Printhink Ecosystem',
-		type: 'Enterprise ERP',
-		description:
-			'Architected a comprehensive ERP backend with automated financial reporting integrated with Mekari Jurnal API.',
-		link: 'http://sistem.printhink.id',
-		tags: ['Node.js', 'PostgreSQL', 'Mekari API'],
-		icon: (
-			<Database
-				className="text-primary"
-				size={32}
-			/>
-		),
-	},
-	{
-		title: 'Citra Factory Management',
-		type: 'Warehouse & WMS',
-		description:
-			'Industrial Warehouse Management System for vendor procurement and printing machine health monitoring.',
-		link: null,
-		tags: ['Fastify', 'WhatsApp API', 'Redis'],
-		icon: (
-			<Terminal
-				className="text-blue-400"
-				size={32}
-			/>
-		),
-	},
-	{
-		title: 'Healthcare Digital Service',
-		type: 'Telemedicine',
-		description:
-			'Backend system for getDoctor project with medical laboratory integration via Prodia API.',
-		link: null,
-		tags: ['React Native', 'Fastify', 'Healthcare'],
-		icon: (
-			<Globe
-				className="text-emerald-400"
-				size={32}
-			/>
-		),
-	},
-	{
-		title: 'Coal Logistics Integration',
-		type: 'Transportation System',
-		description:
-			'Strategic integration between PT Bukit Asam Tbk and PT KAI for automated coal transportation logistics.',
-		link: null,
-		tags: ['Express.js', 'KAI Integration', 'Angular'],
-		icon: (
-			<Code2
-				className="text-amber-400"
-				size={32}
-			/>
-		),
-	},
-];
+const projectIcons = {
+	'Enterprise ERP': Database,
+	'Warehouse & WMS': Terminal,
+	Telemedicine: Globe,
+	'Transportation System': Code2,
+};
 
 const Work = () => {
-	// Gandakan project agar loop terasa panjang
-	const duplicatedProjects = [...projects, ...projects, ...projects];
-	const [isPaused, setIsPaused] = useState(false);
-
+	const { language, isEnglish } = useLanguage();
 	return (
 		<section
 			id="work"
-			className="w-full py-24 bg-white dark:bg-dark-bg transition-colors duration-300 overflow-hidden">
-			<div className="container mx-auto px-6 md:px-12 mb-12">
-				<div className="max-w-xl">
-					<div className="inline-block px-4 py-1.5 bg-primary/10 border border-primary/20 rounded-full text-primary font-bold text-sm mb-4">
-						Portfolio
+			className="w-full py-24 bg-white dark:bg-dark-bg transition-colors duration-300">
+			<div className="container mx-auto px-6 md:px-12">
+				<div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+					<div className="max-w-2xl">
+						<div className="inline-block px-4 py-1.5 bg-primary/10 border border-primary/20 rounded-full text-primary font-bold text-sm mb-4">
+							{isEnglish ? 'Portfolio' : 'Portofolio'}
+						</div>
+						<h2 className="text-3xl md:text-5xl font-bold text-light-text dark:text-dark-text">
+							{isEnglish ? 'Selected ' : 'Pilihan '}<span className="text-primary">{isEnglish ? 'Works' : 'Project'}</span>
+						</h2>
+						<p className="mt-4 text-secondary dark:text-slate-400 leading-relaxed">
+							{isEnglish ? 'A selection of systems and integrations I have helped build. Some details are intentionally limited due to professional confidentiality.' : 'Pilihan sistem dan integrasi yang telah saya bantu kembangkan. Sebagian detail sengaja dibatasi untuk menjaga kerahasiaan profesional.'}
+						</p>
 					</div>
-					<h2 className="text-3xl md:text-5xl font-bold text-light-text dark:text-dark-text">
-						Selected <span className="text-primary">Works</span>
-					</h2>
+					<Link
+						to="/services"
+						className="inline-flex items-center gap-2 text-sm font-bold text-primary hover:text-primary-dark transition-colors">
+						<BriefcaseBusiness size={18} /> {isEnglish ? 'Explore my services' : 'Lihat layanan saya'}
+					</Link>
 				</div>
-			</div>
 
-			{/* Outer Container yang menangkap Drag */}
-			<div className="relative w-full cursor-grab active:cursor-grabbing">
-				<motion.div
-					className="flex gap-6 px-6 md:px-12"
-					drag="x"
-					dragConstraints={{ right: 0, left: -2000 }} // Sesuaikan angka left dengan jumlah kontenmu
-					style={{ width: 'max-content' }}
-					animate={isPaused ? {} : { x: [0, -1500] }} // Animasi jalan jika tidak di-pause
-					transition={{
-						x: {
-							repeat: Infinity,
-							repeatType: 'loop',
-							duration: 40, // Kecepatan pelan
-							ease: 'linear',
-						},
-					}}
-					onHoverStart={() => setIsPaused(true)}
-					onHoverEnd={() => setIsPaused(false)}
-					onDragStart={() => setIsPaused(true)}>
-					{duplicatedProjects.map((project, index) => (
-						<div
-							key={index}
-							className="w-[300px] md:w-[450px] bg-slate-50 dark:bg-slate-900/50 p-8 rounded-3xl border border-slate-100 dark:border-slate-800 flex flex-col justify-between group/card transition-all hover:border-primary/50 hover:shadow-premium whitespace-normal pointer-events-auto">
-							<div>
-								<div className="mb-6 flex justify-between items-start">
+				<div className="grid md:grid-cols-2 gap-6 lg:gap-8">
+					{projects.map((project, index) => {
+						const Icon = projectIcons[project.type] || Code2;
+
+						return (
+							<motion.article
+								key={project.slug}
+								initial={{ opacity: 0, y: 20 }}
+								whileInView={{ opacity: 1, y: 0 }}
+								viewport={{ once: true, amount: 0.2 }}
+								transition={{ delay: index * 0.08 }}
+								className="group relative overflow-hidden bg-slate-50 dark:bg-slate-900/60 p-7 md:p-8 rounded-3xl border border-slate-100 dark:border-slate-800 hover:border-primary/50 hover:shadow-premium transition-all">
+								<div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary via-sky-400 to-cyan-300 scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
+								<div className="flex items-start justify-between gap-4 mb-7">
 									<div className="p-4 bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700">
-										{project.icon}
+										<Icon className="text-primary" size={30} />
 									</div>
-									{project.link && (
-										<a
-											href={project.link}
-											target="_blank"
-											rel="noreferrer"
-											className="text-secondary hover:text-primary transition-colors">
-											<ExternalLink size={20} />
-										</a>
-									)}
+									<span className="text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20">
+										{project[language]?.status || project.status}
+									</span>
 								</div>
 
-								<p className="text-xs font-bold text-primary uppercase tracking-widest mb-2">
-									{project.type}
-								</p>
-								<h3 className="text-xl md:text-2xl font-bold text-light-text dark:text-white mb-4 group-hover/card:text-primary transition-colors">
-									{project.title}
+								<p className="text-xs font-bold text-primary uppercase tracking-widest mb-2">{project.type}</p>
+								<h3 className="text-xl md:text-2xl font-bold text-light-text dark:text-white mb-4 group-hover:text-primary transition-colors">
+									{project[language]?.title || project.title}
 								</h3>
-								<p className="text-sm md:text-base text-secondary dark:text-slate-400 leading-relaxed">
-									{project.description}
+								<p className="text-sm md:text-base text-secondary dark:text-slate-400 leading-relaxed min-h-[72px]">
+									{project[language]?.description || project.description}
 								</p>
-							</div>
 
-							<div className="mt-8 flex flex-wrap gap-2">
-								{project.tags.map((tag, i) => (
-									<span
-										key={i}
-										className="text-[10px] md:text-xs font-medium px-3 py-1 bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-300 rounded-lg border border-slate-100 dark:border-slate-700">
-										#{tag}
-									</span>
-								))}
-							</div>
-						</div>
-					))}
-				</motion.div>
+								<div className="mt-7 flex flex-wrap gap-2">
+									{project.tags.slice(0, 3).map((tag) => (
+										<span key={tag} className="text-xs font-medium px-3 py-1 bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-300 rounded-lg border border-slate-100 dark:border-slate-700">
+											#{tag}
+										</span>
+									))}
+								</div>
 
-				{/* Shadow Overlay untuk efek visual */}
-				<div className="pointer-events-none absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-white dark:from-dark-bg to-transparent"></div>
-				<div className="pointer-events-none absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-white dark:from-dark-bg to-transparent"></div>
+								<Link
+									to={`/projects/${project.slug}`}
+									aria-label={`${isEnglish ? 'View' : 'Lihat'} ${project.title}`}
+									className="mt-8 inline-flex items-center gap-2 font-bold text-sm text-light-text dark:text-white group-hover:text-primary transition-colors">
+									{isEnglish ? 'View case study' : 'Lihat detail project'} <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
+								</Link>
+							</motion.article>
+						);
+					})}
+				</div>
 			</div>
 		</section>
 	);

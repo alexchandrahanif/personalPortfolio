@@ -4,19 +4,22 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
 	Mail,
-	Phone,
 	Copy,
 	Check,
 	Instagram,
 	Linkedin,
 	Github,
 	Gitlab,
+	MessageCircle,
 } from 'lucide-react';
 import Kapsul from './Kapsul';
+import { useLanguage } from '../context/LanguageContext';
 
 const Contact = () => {
 	const [copied, setCopied] = useState(false);
+	const { isEnglish } = useLanguage();
 	const email = 'alexchandra1998@gmail.com';
+	const whatsappMessage = encodeURIComponent(isEnglish ? 'Hi Alex, I found your portfolio at alexchandrahanif.id and would like to discuss a project.' : 'Hi Alex, saya melihat portfolio kamu di alexchandrahanif.id dan ingin berdiskusi mengenai sebuah project.');
 
 	const copyToClipboard = () => {
 		navigator.clipboard.writeText(email);
@@ -54,14 +57,12 @@ const Contact = () => {
 			<div className="container mx-auto max-w-4xl">
 				{/* Title & Header */}
 				<div className="flex flex-col items-center text-center mb-12">
-					<Kapsul isi="Get In Touch" />
+					<Kapsul isi={isEnglish ? 'Get In Touch' : 'Hubungi Saya'} />
 					<h2 className="text-3xl md:text-4xl font-bold mt-4 text-light-text dark:text-dark-text">
-						Let&apos;s Build Something <span className="text-primary">Great</span>
+						{isEnglish ? 'Let’s Build Something ' : 'Mari Bangun Sesuatu yang '}<span className="text-primary">{isEnglish ? 'Great' : 'Hebat'}</span>
 					</h2>
 					<p className="text-secondary dark:text-slate-400 mt-4 max-w-lg leading-relaxed">
-						I’m currently looking for new opportunities. Whether you have a
-						question or just want to say hi, I’ll try my best to get back to
-						you!
+						{isEnglish ? 'I’m open to new opportunities and project collaborations. Whether you have a question or want to discuss an idea, I’ll get back to you as soon as possible.' : 'Saya terbuka untuk peluang dan kolaborasi project baru. Jika Anda memiliki pertanyaan atau ingin mendiskusikan sebuah ide, saya akan merespons secepat mungkin.'}
 					</p>
 				</div>
 
@@ -80,7 +81,7 @@ const Contact = () => {
 						<button
 							onClick={copyToClipboard}
 							className="p-3 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors relative group"
-							title="Copy Email">
+							title={isEnglish ? 'Copy email' : 'Salin email'}>
 							{copied ? (
 								<Check
 									size={24}
@@ -93,26 +94,30 @@ const Contact = () => {
 								/>
 							)}
 							<span className="absolute -top-10 left-1/2 -translate-x-1/2 bg-dark text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">
-								{copied ? 'Copied!' : 'Copy'}
+								{copied ? (isEnglish ? 'Copied!' : 'Tersalin!') : (isEnglish ? 'Copy' : 'Salin')}
 							</span>
 						</button>
 					</motion.div>
 
 					{/* Phone Card */}
-					<div className="flex items-center gap-4">
+					<a
+						href={`https://wa.me/6282388197372?text=${whatsappMessage}`}
+						target="_blank"
+						rel="noreferrer"
+						className="flex items-center gap-4 group">
 						<div className="p-2 bg-primary/10 rounded-xl text-primary">
-							<Phone size={20} />
+							<MessageCircle size={20} />
 						</div>
-						<p className="text-lg md:text-xl font-medium text-secondary dark:text-slate-300 italic">
-							+62 823-8819-****
+						<p className="text-lg md:text-xl font-medium text-secondary dark:text-slate-300 group-hover:text-primary transition-colors">
+							+62 823-8819-7372
 						</p>
-					</div>
+					</a>
 				</div>
 
 				{/* Social Platforms */}
 				<div className="flex flex-col items-center border-t border-slate-100 dark:border-slate-800 pt-12">
 					<p className="text-sm font-medium text-slate-400 uppercase tracking-[0.2em] mb-8">
-						Find me on social platforms
+						{isEnglish ? 'Find me on social platforms' : 'Temukan saya di media sosial'}
 					</p>
 					<div className="flex gap-4 md:gap-6">
 						{socials.map((social, index) => (

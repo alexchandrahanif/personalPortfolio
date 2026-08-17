@@ -3,8 +3,10 @@
 import { motion } from 'framer-motion';
 import { MapPin, Globe, Github, Linkedin } from 'lucide-react';
 import { alex2 } from '../assets';
+import { useLanguage } from '../context/LanguageContext';
 
 const Profile = () => {
+	const { isEnglish } = useLanguage();
 	const handleGithub = () => {
 		window.open('https://github.com/Alexchandrahanif', '_blank');
 	};
@@ -47,21 +49,20 @@ const Profile = () => {
 							<motion.h1
 								variants={itemVariants}
 								className="text-4xl md:text-6xl font-bold font-poppins text-light-text dark:text-dark-text leading-tight">
-								Hi, I&apos;m <span className="text-primary">Alex</span>{' '}
+								{isEnglish ? 'Hi, I’m' : 'Halo, saya'} <span className="text-primary">Alex</span>{' '}
 								<span className="inline-block animate-bounce">👋</span>
 							</motion.h1>
 
 							<motion.p
 								variants={itemVariants}
 								className="text-base md:text-lg text-secondary dark:text-slate-400 max-w-2xl leading-relaxed font-inter">
-								I&apos;m a{' '}
+								{isEnglish ? 'I’m a' : 'Saya seorang'}{' '}
 								<span className="text-light-text dark:text-white font-semibold underline decoration-primary/50 underline-offset-4">
 									Fullstack JavaScript Developer
 								</span>{' '}
-								specializing in backend development. I excel in building robust
-								server-side applications, designing efficient APIs, and
-								implementing scalable databases, while crafting user-centric
-								frontend interfaces.
+								{isEnglish
+									? 'focused on building reliable and scalable digital products. My expertise includes backend architecture, API development, database design, system integration, and creating responsive frontend experiences that support real business needs.'
+									: 'yang berfokus membangun produk digital yang andal dan scalable. Keahlian saya mencakup arsitektur backend, pengembangan API, desain database, integrasi sistem, serta antarmuka frontend responsif yang mendukung kebutuhan bisnis nyata.'}
 							</motion.p>
 						</div>
 
@@ -84,7 +85,7 @@ const Profile = () => {
 									<div className="w-3 h-3 bg-green-500 rounded-full relative"></div>
 								</div>
 								<span className="text-secondary dark:text-slate-300 font-medium ml-1">
-									Available for new projects
+									{isEnglish ? 'Available for new projects' : 'Tersedia untuk project baru'}
 								</span>
 							</div>
 						</motion.div>
@@ -158,7 +159,7 @@ const Profile = () => {
 									</div>
 									<div>
 										<p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">
-											Experience
+											{isEnglish ? 'Experience' : 'Pengalaman'}
 										</p>
 										<p className="text-sm font-bold dark:text-white italic">
 											Fullstack Developer

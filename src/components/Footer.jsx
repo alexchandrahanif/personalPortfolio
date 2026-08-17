@@ -1,10 +1,12 @@
 /** @format */
 
 import { Copyright } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 const Footer = () => {
 	// Mengambil tahun saat ini secara dinamis
 	const currentYear = new Date().getFullYear();
+	const { isEnglish } = useLanguage();
 
 	return (
 		<footer className="w-full bg-slate-50 dark:bg-dark-bg border-t border-slate-100 dark:border-slate-800 py-8 transition-colors duration-300">
@@ -25,9 +27,9 @@ const Footer = () => {
 
 				{/* Tech Credits */}
 				<p className="text-xs md:text-sm text-slate-400 dark:text-slate-500 flex items-center gap-1.5">
-					Designed and coded with
+					{isEnglish ? 'Designed and coded with' : 'Didesain dan dikembangkan dengan'}
 					<span className="text-red-500 animate-pulse text-lg">❤️</span>
-					by Alex Chandra Hanif
+					{isEnglish ? 'by Alex Chandra Hanif' : 'oleh Alex Chandra Hanif'}
 				</p>
 
 				{/* Floating Indicator (Optional decoration) */}

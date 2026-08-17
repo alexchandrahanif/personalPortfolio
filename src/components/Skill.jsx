@@ -14,6 +14,7 @@ import {
 	tailwindcss,
 	typescript,
 } from '../assets';
+import { useLanguage } from '../context/LanguageContext';
 
 const skills = [
 	{ name: 'JavaScript', icon: javascript },
@@ -34,6 +35,7 @@ const skills = [
 ];
 
 const Skill = () => {
+	const { isEnglish } = useLanguage();
 	const containerVariants = {
 		hidden: { opacity: 0 },
 		visible: {
@@ -63,22 +65,21 @@ const Skill = () => {
 						whileInView={{ opacity: 1, scale: 1 }}
 						viewport={{ once: true }}
 						className="px-4 py-1.5 bg-primary/10 border border-primary/20 rounded-full text-primary font-bold text-sm mb-4">
-						Skills
+						{isEnglish ? 'Skills' : 'Keahlian'}
 					</motion.div>
 					<motion.h2
 						initial={{ opacity: 0, y: 10 }}
 						whileInView={{ opacity: 1, y: 0 }}
 						viewport={{ once: true }}
 						className="text-3xl md:text-4xl font-bold text-light-text dark:text-dark-text text-center mb-4">
-						Technologies I <span className="text-primary">Master</span>
+						{isEnglish ? 'Technologies I ' : 'Teknologi yang Saya '}<span className="text-primary">{isEnglish ? 'Master' : 'Kuasai'}</span>
 					</motion.h2>
 					<motion.p
 						initial={{ opacity: 0 }}
 						whileInView={{ opacity: 1 }}
 						viewport={{ once: true }}
 						className="text-secondary dark:text-slate-400 text-center max-w-xl">
-						The tools, languages, and frameworks that I use to bring digital
-						ideas to life.
+						{isEnglish ? 'The tools, languages, and frameworks I use to bring digital ideas to life.' : 'Tools, bahasa pemrograman, dan framework yang saya gunakan untuk mewujudkan ide digital.'}
 					</motion.p>
 				</div>
 
