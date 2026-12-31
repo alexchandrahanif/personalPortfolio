@@ -1,3 +1,4 @@
+import ProfileArt from "./ProfileArt";
 /** @format */
 
 import { motion } from 'framer-motion';
@@ -141,6 +142,8 @@ const Profile = () => {
 								}}
 								className="w-[280px] h-[340px] md:w-[320px] md:h-[400px] object-cover rounded-2xl shadow-2xl border-4 border-white dark:border-slate-800 transition-all duration-500"
 							/>
+
+							<ProfileArt />
 
 							{/* Floating Badge (Bergeser atau Muncul saat hover) */}
 							<motion.div
