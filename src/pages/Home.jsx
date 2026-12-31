@@ -1,3 +1,4 @@
+import Journey from "../components/Journey";
 import Profile from '../components/Profile';
 import Skill from '../components/Skill';
 import Experience from '../components/Exprerience';
@@ -7,6 +8,7 @@ import Contact from '../components/Contact';
 const Home = () => (
 	<main>
 		<Profile />
+		<Journey />
 		<Skill />
 		<Experience />
 		<Work />

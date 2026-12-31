@@ -1,0 +1,114 @@
+.journey-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 12;
+  pointer-events: none;
+}
+.journey {
+  background: #071326;
+  color: white;
+}
+.journey-stage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 4vw;
+  padding: 90px 7vw 50px;
+  min-height: 100svh;
+  background: radial-gradient(ellipse at 70% 50%, #143565, transparent 55%);
+}
+.journey-copy { max-width: 540px; justify-self: end; }
+.orbit {
+  --size: min(38vw, 65svh, 540px);
+  width: var(--size);
+  aspect-ratio: 1;
+  justify-self: center;
+  position: relative;
+  border: 1px solid #92bcff45;
+  border-radius: 50%;
+  background: radial-gradient(circle, #467ffc66, transparent 64%);
+  perspective: 900px;
+}
+.orbit::before {
+  content: '';
+  position: absolute;
+  inset: 15%;
+  border: 1px dashed #92bcff4d;
+  border-radius: 50%;
+}
+.orbit img {
+  position: absolute;
+  width: 14%;
+  height: 14%;
+  inset: 43%;
+  background: #fbfcff;
+  padding: 3%;
+  border-radius: 30%;
+  box-shadow: 0 12px 32px #02081b77;
+  object-fit: contain;
+  --a: calc(var(--angle) + var(--turn, 0deg));
+  transform: rotate(var(--a)) translateX(calc(var(--size) * .5)) rotate(calc(-1 * var(--a))) translateZ(var(--depth, 0px));
+}
+@media (max-width: 800px) {
+  .journey-stage { grid-template-columns: 1fr; gap: 44px; padding: 80px 7vw 48px; }
+  .journey-copy { justify-self: center; }
+  .orbit { --size: min(68vw, 40svh); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .journey.active { height: 175svh; }
+  .active .journey-stage { position: sticky; top: 0; }
+  #profile div:has(> .portrait-anchor) {
+    rotate: var(--axis, 0 1 0 0deg);
+    scale: var(--zoom, 1);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    #experience .gap-12 > div, #work article, #contact h2, #skill h2, .journey-copy {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    #experience .gap-12 > div:nth-child(even) { --yaw: -20deg; }
+    #work article { transform-origin: center top; --yaw: 0deg; }
+    @media (min-width: 768px) and (min-height: 750px) {
+      #work .grid:has(> article) { display: block; max-width: 880px; margin: auto; }
+      #work article {
+        position: sticky;
+        top: 108px;
+        margin-bottom: 12vh;
+        background: #f8fafc;
+        box-shadow: 0 -18px 50px #07132617;
+      }
+      .dark #work article { background: #101d32; color: white; }
+      #work article:focus-within { z-index: 2; }
+    }
+  }
+}
+@keyframes rise-in {
+  from { rotate: 0 1 0 var(--yaw, 20deg); scale: .85; translate: 0 40px; }
+  to { rotate: 0 1 0 0deg; scale: 1; translate: 0 0; }
+}
+.journey { font-family: inherit; }
+.journey h2 { font-family: inherit; }
+.journey:not(.rendered) .orbit::after {
+  content: '</>';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: bold calc(var(--size) * .16) monospace;
+  color: #97caff;
+}
+#experience .gap-12, #work .grid:has(> article) { perspective: 1400px; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    #work article { animation-name: project-in; }
+  }
+}
+@keyframes project-in {
+  from { rotate: x -24deg; scale: .88; translate: 0 48px; }
+  to { rotate: x 0deg; scale: 1; translate: 0 0; }
+}
